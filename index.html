@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SmartAI — Your Smart Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07142f;color:#f5f7ff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#091a42,#08112b 60%,#101c48)}
+header{padding:20px 18px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #263965}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#00c8ff,#7b4dff);display:grid;place-items:center;font-size:25px;box-shadow:0 0 22px #2879ff55}header h1{margin:0;font-size:22px}header small{color:#8fe5ff;display:block;margin-top:2px}
+main{padding:18px;flex:1;overflow:auto}.welcome{padding:18px;border-radius:20px;background:linear-gradient(130deg,#103a88,#5a2dc1);margin-bottom:18px}.welcome h2{margin:0 0 8px;font-size:21px}.welcome p{margin:0;color:#d9e7ff;font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.tile{background:#122a5b;border:1px solid #2c4c8c;border-radius:16px;padding:14px 12px;text-align:left;color:white;min-height:88px}.tile b{display:block;margin-bottom:5px}.tile span{font-size:12px;color:#b8d2ff}.tile:active{transform:scale(.98)}
+.chat{background:#0a1635;border:1px solid #29406f;border-radius:18px;padding:12px;min-height:250px;display:flex;flex-direction:column;gap:10px}.chat-title{font-size:13px;color:#93cfff;font-weight:700;margin-bottom:2px}.msg{padding:10px 12px;border-radius:14px;max-width:90%;line-height:1.4;font-size:14px;white-space:pre-wrap}.bot{background:#1b315e;align-self:flex-start}.user{background:#3654c8;align-self:flex-end}.inputbar{display:flex;gap:8px;padding:12px;background:#09132c;position:sticky;bottom:0}.inputbar input{min-width:0;flex:1;padding:13px 14px;border-radius:24px;border:1px solid #304a81;background:#14264d;color:#fff;font-size:15px;outline:none}.inputbar button{border:0;border-radius:50%;width:48px;height:48px;color:white;font-size:20px;background:linear-gradient(135deg,#00b8ff,#7a39ff);font-weight:bold}.foot{text-align:center;color:#8098c5;font-size:11px;padding:0 12px 12px}.hint{font-size:12px;color:#90a9d7;text-align:center;margin-top:9px}
+</style></head><body><div class="app">
+<header><div class="logo">🤖</div><div><h1>SmartAI</h1><small>Your smart assistant</small></div></header>
+<main><section class="welcome"><h2>Ask. Learn. Create. ✨</h2><p>A friendly demo assistant for Urdu and English. Try a quick prompt below!</p></section>
+<div class="tiles"><button class="tile" onclick="quick('Help me practice English')"><b>🇬🇧 English Tutor</b><span>Practice everyday English</span></button><button class="tile" onclick="quick('Give me a fun quiz question')"><b>🧠 Quiz</b><span>Test your knowledge</span></button><button class="tile" onclick="quick('Help me write a short story')"><b>✍️ Writing Help</b><span>Stories and ideas</span></button><button class="tile" onclick="quick('Tell me an interesting fact')"><b>🌍 Knowledge</b><span>Learn something new</span></button></div>
+<section class="chat" id="chat"><div class="chat-title">💬 SmartAI Chat (Demo)</div><div class="msg bot">Assalamualaikum! Welcome to SmartAI. 😊
+
+Type a message in English or Urdu to try this demo.</div></section><div class="hint">Demo mode — replies are sample messages, not live AI yet.</div></main>
+<div class="inputbar"><input id="input" placeholder="Type a message…" onkeydown="if(event.key==='Enter')send()"><button onclick="send()" aria-label="Send">➤</button></div><div class="foot">SmartAI • Prototype 0.1</div>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('input');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function quick(t){input.value=t;send();}
+function send(){let t=input.value.trim();if(!t)return;input.value='';add(t,'user');setTimeout(()=>{let s=t.toLowerCase(),r='Thanks for trying SmartAI! This is an early demo. Soon it will connect to a real AI model for smarter answers.';if(s.includes('english'))r='Let’s practice! Say: “I want to improve my English every day.” Try writing one simple sentence about yourself.';else if(s.includes('quiz'))r='Quick quiz: What is the capital of Pakistan?\nA) Karachi   B) Islamabad   C) Lahore\nReply with A, B, or C!';else if(s==='b'||s.includes('islamabad'))r='Correct! Islamabad is the capital of Pakistan. 🎉';else if(s.includes('story'))r='Story idea: A young student discovers that small acts of kindness can change their whole community. Want to build this into a short story?';else if(s.includes('fact'))r='Fun fact: Octopuses have three hearts. 🐙';else if(/[urdu\u0600-\u06FF]/.test(t))r='آپ کا پیغام موصول ہوگیا! یہ ابھی ڈیمو ہے، اس میں جلد حقیقی AI جوابات شامل کریں گے۔';add(r,'bot');},450);}
+</script></body></html>
