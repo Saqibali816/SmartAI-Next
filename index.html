@@ -1,63 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10172f">
-<title>SmartAI Next — Your Smart World</title>
+<title>SmartAI Next</title>
 <style>
-:root{--bg:#0b1020;--panel:#141d38;--panel2:#1a2545;--text:#f5f7ff;--muted:#aab5d2;--accent:#7c8cff;--accent2:#36d6c2;--line:rgba(255,255,255,.1)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#202d59 0,transparent 34%),radial-gradient(circle at 90% 20%,#183f52 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 26px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071226;font-size:22px;box-shadow:0 8px 30px #5368ff55}.top-actions{display:flex;gap:10px;align-items:center}.pill,.btn{border:1px solid var(--line);background:#ffffff0c;color:var(--text);padding:10px 15px;border-radius:12px;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#7888ff,#36cdbd);border:0;color:#071226;font-weight:800}.hero{padding:48px 0 34px;max-width:790px}.eyebrow{color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.04;margin:14px 0}.gradient{background:linear-gradient(100deg,#aeb8ff,#6ce8d5);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:650px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:34px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#192443eF,#111a32f2);border:1px solid var(--line);border-radius:19px;padding:20px;min-height:180px;box-shadow:0 14px 40px #0002}.card .ico{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#8492ff22;font-size:23px;margin-bottom:15px}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.55;margin:0 0 15px;font-size:14px}.card button{border:0;background:transparent;color:#aebaff;font-weight:800;padding:0;cursor:pointer}.workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin:18px 0 30px}.panel{background:#121b34ed;border:1px solid var(--line);border-radius:19px;padding:20px}.panel h3{margin:0 0 8px}.panel .sub{color:var(--muted);font-size:13px;margin:0 0 15px}.chatlog{height:190px;overflow:auto;background:#0a1124;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px}.msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:90%;font-size:14px;line-height:1.5}.bot{background:#202d52}.user{background:#34427a;margin-left:auto}.chatrow{display:flex;gap:8px}.chatrow input{min-width:0;flex:1;background:#0a1124;border:1px solid var(--line);border-radius:11px;color:white;padding:12px}.chatrow button{border:0;border-radius:11px;background:var(--accent);padding:0 16px;font-weight:800;color:#081126;cursor:pointer}.quiz-q{font-size:16px;font-weight:700;margin:15px 0}.answers{display:grid;gap:8px}.answers button{text-align:left;border:1px solid var(--line);background:#0c1429;color:var(--text);border-radius:10px;padding:11px;cursor:pointer}.answers button:hover{border-color:var(--accent)}.status{font-size:13px;color:var(--accent2);min-height:20px;margin-top:10px}.footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.note{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.5}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.hero{padding-top:28px}.wrap{padding:16px}.brand{font-size:17px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero p{font-size:16px}.pill{padding:9px 11px}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f5f7ff;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;background:#111a30;padding:22px}
+.logo{font-size:25px;font-weight:bold;color:#72e5c0;margin-bottom:30px}
+.new{background:#263753;color:white;border:1px solid #40516e;padding:13px;border-radius:10px;cursor:pointer}
+.side-text{color:#8999b5;font-size:13px;margin-top:30px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:70px;border-bottom:1px solid #26334c;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.top strong{font-size:19px}
+select{background:#1a2942;color:white;border:1px solid #40516e;padding:9px;border-radius:8px}
+.content{max-width:850px;width:100%;margin:auto;padding:25px;flex:1;display:flex;flex-direction:column}
+.welcome{text-align:center;margin:auto auto 30px}
+.welcome h1{font-size:35px}
+.welcome h1 span{color:#72e5c0}
+.welcome p{color:#9eabc2;line-height:1.6}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.suggestion{background:#15233b;border:1px solid #293c5b;padding:15px;border-radius:12px;color:#dce5f5;cursor:pointer;text-align:left}
+.suggestion:hover{border-color:#72e5c0}
+.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:17px;margin-bottom:20px}
+.message{padding:14px 17px;border-radius:13px;max-width:85%;line-height:1.6;white-space:pre-wrap}
+.user{background:#245b55;align-self:flex-end}
+.bot{background:#192943;align-self:flex-start}
+.input-area{background:#17243a;border:1px solid #3a4b68;border-radius:15px;padding:10px;display:flex;gap:10px}
+textarea{background:transparent;color:white;border:0;outline:0;resize:none;flex:1;font-size:16px;padding:10px;min-height:45px}
+.send{background:#72e5c0;color:#09251f;border:0;border-radius:10px;padding:0 20px;font-weight:bold;cursor:pointer}
+.note{text-align:center;color:#8492a9;font-size:11px;margin-top:12px}
+@media(max-width:650px){
+.sidebar{width:65px;padding:12px 7px}
+.logo{font-size:17px;margin:12px 0 25px}
+.new{font-size:0;padding:12px}
+.new:after{content:"+";font-size:22px}
+.side-text{display:none}
+.content{padding:15px}
+.welcome h1{font-size:27px}
+.suggestions{grid-template-columns:1fr}
+.top{padding:0 13px}
+.message{max-width:95%}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
+<aside class="sidebar">
+<div class="logo">✦ SmartAI</div>
+<button class="new" onclick="newChat()">＋ New Chat</button>
+<div class="side-text">YOUR AI ASSISTANT<br><br>SmartAI Next</div>
+</aside>
+<main class="main">
 <header class="top">
-  <div class="brand"><div class="logo">✦</div><span>SmartAI <span class="gradient">Next</span></span></div>
-  <div class="top-actions"><button class="pill" id="langBtn" type="button">اردو</button><button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})" data-en="Explore tools" data-ur="ٹولز دیکھیں">Explore tools</button></div>
+<strong>SmartAI Next</strong>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="ur">اردو</option>
+</select>
 </header>
-<main>
-<section class="hero">
-  <div class="eyebrow" data-en="A smarter way to learn and create" data-ur="سیکھنے اور تخلیق کرنے کا آسان طریقہ">A smarter way to learn and create</div>
-  <h1><span data-en="Welcome to your" data-ur="خوش آمدید آپ کی">Welcome to your</span><br><span class="gradient">SmartAI Next</span></h1>
-  <p data-en="Your smart companion for learning, ideas and everyday tasks. Use the tools below in English or Urdu." data-ur="سیکھنے، نئے خیالات اور روزمرہ کاموں کے لیے آپ کا ذہین ساتھی۔ نیچے دیے گئے ٹولز اردو یا انگلش میں استعمال کریں۔">Your smart companion for learning, ideas and everyday tasks. Use the tools below in English or Urdu.</p>
-  <div class="hero-actions"><button class="btn primary" onclick="document.getElementById('chatPanel').scrollIntoView({behavior:'smooth'})" data-en="Start chatting →" data-ur="بات چیت شروع کریں ←">Start chatting →</button><button class="btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})" data-en="Discover features" data-ur="خصوصیات دیکھیں">Discover features</button></div>
-</section>
-<section id="tools">
- <div class="section-head"><div><h2 data-en="Explore your tools" data-ur="اپنے ٹولز استعمال کریں">Explore your tools</h2><p data-en="A growing collection of helpful features." data-ur="مددگار خصوصیات کا بڑھتا ہوا مجموعہ۔">A growing collection of helpful features.</p></div></div>
- <div class="grid">
-  <article class="card"><div class="ico">💬</div><h3 data-en="AI Chat" data-ur="اے آئی چیٹ">AI Chat</h3><p data-en="Ask questions and explore ideas in a friendly chat." data-ur="دوستانہ چیٹ میں سوال پوچھیں اور نئے خیالات جانیں۔">Ask questions and explore ideas in a friendly chat.</p><button onclick="document.getElementById('chatPanel').scrollIntoView({behavior:'smooth'})" data-en="Open chat →" data-ur="چیٹ کھولیں ←">Open chat →</button></article>
-  <article class="card"><div class="ico">🧠</div><h3 data-en="Smart Quiz" data-ur="اسمارٹ کوئز">Smart Quiz</h3><p data-en="Try a quick general knowledge question." data-ur="عام معلومات کا ایک مختصر سوال حل کریں۔">Try a quick general knowledge question.</p><button onclick="document.getElementById('quizPanel').scrollIntoView({behavior:'smooth'})" data-en="Play quiz →" data-ur="کوئز کھیلیں ←">Play quiz →</button></article>
-  <article class="card"><div class="ico">📚</div><h3 data-en="Study Assistant" data-ur="تعلیمی مددگار">Study Assistant</h3><p data-en="Get help understanding school topics and concepts." data-ur="اسکول کے مضامین اور تصورات سمجھنے میں مدد حاصل کریں۔">Get help understanding school topics and concepts.</p><button onclick="quickPrompt('Help me understand a school topic.')" data-en="Ask for help →" data-ur="مدد لیں ←">Ask for help →</button></article>
-  <article class="card"><div class="ico">🌍</div><h3 data-en="English Learning" data-ur="انگلش سیکھیں">English Learning</h3><p data-en="Practice useful everyday English sentences." data-ur="روزمرہ استعمال کے مفید انگریزی جملوں کی مشق کریں۔">Practice useful everyday English sentences.</p><button onclick="quickPrompt('Help me practice everyday English with Urdu meanings.')" data-en="Start learning →" data-ur="سیکھنا شروع کریں ←">Start learning →</button></article>
-  <article class="card"><div class="ico">✍️</div><h3 data-en="Writing Helper" data-ur="لکھنے میں مدد">Writing Helper</h3><p data-en="Plan messages, captions and clear writing." data-ur="پیغامات، کیپشن اور اچھی تحریر تیار کرنے میں مدد۔">Plan messages, captions and clear writing.</p><button onclick="quickPrompt('Help me write a clear message.')" data-en="Write something →" data-ur="لکھنا شروع کریں ←">Write something →</button></article>
-  <article class="card"><div class="ico">💡</div><h3 data-en="Idea Studio" data-ur="آئیڈیا اسٹوڈیو">Idea Studio</h3><p data-en="Find inspiration for projects, lessons and content." data-ur="پروجیکٹس، اسباق اور مواد کے لیے نئے آئیڈیاز حاصل کریں۔">Find inspiration for projects, lessons and content.</p><button onclick="quickPrompt('Give me creative ideas for a new project.')" data-en="Find ideas →" data-ur="آئیڈیاز دیکھیں ←">Find ideas →</button></article>
- </div>
-</section>
-<section class="workspace">
- <div class="panel" id="chatPanel"><h3 data-en="💬 SmartAI Chat" data-ur="💬 اسمارٹ اے آئی چیٹ">💬 SmartAI Chat</h3><p class="sub" data-en="Try the preview assistant below." data-ur="نیچے موجود ابتدائی اسسٹنٹ آزمائیں۔">Try the preview assistant below.</p>
-  <div class="chatlog" id="chatlog"><div class="msg bot" data-en="Hello! Welcome to SmartAI Next. How can I help you today?" data-ur="السلام علیکم! SmartAI Next میں خوش آمدید۔ آج میں آپ کی کیا مدد کر سکتا ہوں؟">Hello! Welcome to SmartAI Next. How can I help you today?</div></div>
-  <div class="chatrow"><input id="chatInput" placeholder="Type your message..." aria-label="Chat message"><button onclick="sendMessage()" data-en="Send" data-ur="بھیجیں">Send</button></div>
-  <div class="note" data-en="Preview mode: connect a secure AI service to enable real AI answers. Never put a private API key in this public file." data-ur="یہ ابتدائی نمونہ ہے: حقیقی AI جوابات کے لیے محفوظ AI سروس جوڑنا ہوگی۔ اپنی خفیہ API key اس عوامی فائل میں ہرگز نہ ڈالیں۔">Preview mode: connect a secure AI service to enable real AI answers. Never put a private API key in this public file.</div>
- </div>
- <div class="panel" id="quizPanel"><h3 data-en="🧠 Quick Quiz" data-ur="🧠 مختصر کوئز">🧠 Quick Quiz</h3><p class="sub" data-en="Question 1 of 1 · General knowledge" data-ur="سوال 1 از 1 · عام معلومات">Question 1 of 1 · General knowledge</p>
-  <div class="quiz-q" id="quizQuestion">What is the capital city of Pakistan?</div><div class="answers" id="answers"><button onclick="answer(false)">A. Karachi</button><button onclick="answer(true)">B. Islamabad</button><button onclick="answer(false)">C. Lahore</button></div><div class="status" id="quizStatus" aria-live="polite"></div>
- </div>
+<section class="content">
+<div class="welcome" id="welcome">
+<h1>Welcome to <span>SmartAI</span></h1>
+<p>Your smart assistant for learning, ideas and creativity.<br>Ask anything and explore new possibilities.</p>
+</div>
+<div class="suggestions" id="suggestions">
+<button class="suggestion" onclick="ask('Explain artificial intelligence')">✦ Explain Artificial Intelligence</button>
+<button class="suggestion" onclick="ask('Help me learn English')">✦ Help me learn English</button>
+<button class="suggestion" onclick="ask('Give me business ideas')">✦ Give me business ideas</button>
+<button class="suggestion" onclick="ask('Help me write a letter')">✦ Help me write a letter</button>
+</div>
+<div class="messages" id="messages"></div>
+<div class="input-area">
+<textarea id="question" placeholder="Message SmartAI..." rows="1"></textarea>
+<button class="send" onclick="sendMessage()">Send ➤</button>
+</div>
+<div class="note">SmartAI Next • Your ideas, your intelligence</div>
 </section>
 </main>
-<footer class="footer"><span>© 2026 SmartAI Next</span><span data-en="Learn • Create • Grow" data-ur="سیکھیں • تخلیق کریں • ترقی کریں">Learn • Create • Grow</span></footer>
 </div>
 <script>
-let urdu=false;
-function setLanguage(){urdu=!urdu;document.documentElement.lang=urdu?'ur':'en';document.documentElement.dir=urdu?'rtl':'ltr';document.getElementById('langBtn').textContent=urdu?'English':'اردو';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=urdu?el.dataset.ur:el.dataset.en});document.getElementById('chatInput').placeholder=urdu?'اپنا پیغام لکھیں...':'Type your message...';}
-document.getElementById('langBtn').addEventListener('click',setLanguage);
-function addMsg(text,kind){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;const log=document.getElementById('chatlog');log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function sendMessage(){const input=document.getElementById('chatInput');const value=input.value.trim();if(!value)return;addMsg(value,'user');input.value='';addMsg(urdu?'شکریہ! یہ ابھی ڈیمو موڈ ہے۔ حقیقی AI جوابات کے لیے محفوظ AI سروس منسلک کرنا باقی ہے۔':'Thanks! This is currently demo mode. A secure AI service still needs to be connected for real AI answers.','bot');}
-document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
-function quickPrompt(value){document.getElementById('chatPanel').scrollIntoView({behavior:'smooth'});document.getElementById('chatInput').value=value;document.getElementById('chatInput').focus();}
-function answer(correct){const s=document.getElementById('quizStatus');s.textContent=correct?(urdu?'درست جواب! شاباش 🎉':'Correct answer! Well done 🎉'):(urdu?'دوبارہ کوشش کریں۔ درست جواب اسلام آباد ہے۔':'Try again. The correct answer is Islamabad.');}
+const messages=document.getElementById("messages");
+const question=document.getElementById("question");
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+const q=question.value.trim();
+if(!q)return;
+document.getElementById("welcome").style.display="none";
+document.getElementById("suggestions").style.display="none";
+addMessage(q,"user");
+question.value="";
+const lang=document.getElementById("language").value;
+addMessage(lang==="ur"
+?"آپ کا سوال موصول ہوگیا ہے۔ حقیقی AI جواب کے لیے محفوظ AI سرور منسلک کرنا باقی ہے۔"
+:"Your question has been received. A secure AI server connection is still needed for real AI answers.","bot");
+}
+
+function ask(text){
+question.value=text;
+sendMessage();
+}
+
+function newChat(){
+messages.innerHTML="";
+question.value="";
+document.getElementById("welcome").style.display="block";
+document.getElementById("suggestions").style.display="grid";
+}
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+question.placeholder=lang==="ur"?"اپنا سوال یہاں لکھیں...":"Message SmartAI...";
+}
+
+question.addEventListener("keydown",function(e){
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
 </script>
-</body></html>
+</body>
+</html>
