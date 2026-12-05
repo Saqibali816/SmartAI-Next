@@ -7,129 +7,119 @@
 <title>SmartAI Next</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f5f7ff;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
 .app{display:flex;min-height:100vh}
-.sidebar{width:260px;background:#111a30;padding:22px}
-.logo{font-size:25px;font-weight:bold;color:#72e5c0;margin-bottom:30px}
-.new{background:#263753;color:white;border:1px solid #40516e;padding:13px;border-radius:10px;cursor:pointer}
+.sidebar{width:230px;background:#111a30;padding:20px}
+.logo{font-size:24px;font-weight:bold;color:#72e5c0;margin-bottom:30px}
+.new{width:100%;padding:13px;background:#263753;color:white;border:1px solid #52627d;border-radius:9px}
 .side-text{color:#8999b5;font-size:13px;margin-top:30px}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
-.top{height:70px;border-bottom:1px solid #26334c;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
-.top strong{font-size:19px}
-select{background:#1a2942;color:white;border:1px solid #40516e;padding:9px;border-radius:8px}
-.content{max-width:850px;width:100%;margin:auto;padding:25px;flex:1;display:flex;flex-direction:column}
-.welcome{text-align:center;margin:auto auto 30px}
+.top{height:65px;padding:20px;border-bottom:1px solid #263753;font-size:19px}
+.content{width:100%;max-width:850px;margin:auto;padding:25px}
+.welcome{text-align:center;margin:35px 0}
 .welcome h1{font-size:35px}
-.welcome h1 span{color:#72e5c0}
+.welcome span{color:#72e5c0}
 .welcome p{color:#9eabc2;line-height:1.6}
-.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-.suggestion{background:#15233b;border:1px solid #293c5b;padding:15px;border-radius:12px;color:#dce5f5;cursor:pointer;text-align:left}
-.suggestion:hover{border-color:#72e5c0}
-.messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:17px;margin-bottom:20px}
-.message{padding:14px 17px;border-radius:13px;max-width:85%;line-height:1.6;white-space:pre-wrap}
-.user{background:#245b55;align-self:flex-end}
-.bot{background:#192943;align-self:flex-start}
-.input-area{background:#17243a;border:1px solid #3a4b68;border-radius:15px;padding:10px;display:flex;gap:10px}
-textarea{background:transparent;color:white;border:0;outline:0;resize:none;flex:1;font-size:16px;padding:10px;min-height:45px}
-.send{background:#72e5c0;color:#09251f;border:0;border-radius:10px;padding:0 20px;font-weight:bold;cursor:pointer}
-.note{text-align:center;color:#8492a9;font-size:11px;margin-top:12px}
-@media(max-width:650px){
-.sidebar{width:65px;padding:12px 7px}
-.logo{font-size:17px;margin:12px 0 25px}
-.new{font-size:0;padding:12px}
-.new:after{content:"+";font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px 0}
+.card{background:#15233b;border:1px solid #263753;border-radius:12px;padding:18px;cursor:pointer;color:white}
+.card:hover{border-color:#72e5c0}
+.card h3{margin:0 0 8px}
+.card p{color:#9eabc2;font-size:13px}
+.messages{margin:20px 0;line-height:1.6}
+.msg{padding:14px;margin:12px 0;border-radius:10px;background:#15233b;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#263753}
+.input-area{display:flex;gap:8px;margin-top:20px}
+input{flex:1;min-width:0;padding:15px;background:#15233b;border:1px solid #52627d;border-radius:10px;color:white;font-size:15px}
+button{cursor:pointer}
+.send{background:#72e5c0;color:#07111c;border:0;padding:14px 20px;border-radius:10px;font-weight:bold}
+.small{color:#8999b5;text-align:center;font-size:12px;margin-top:12px}
+@media(max-width:600px){
+.sidebar{width:75px;padding:12px 7px}
+.logo{font-size:13px;overflow-wrap:anywhere}
 .side-text{display:none}
+.new{font-size:11px;padding:10px 3px}
 .content{padding:15px}
 .welcome h1{font-size:27px}
-.suggestions{grid-template-columns:1fr}
-.top{padding:0 13px}
-.message{max-width:95%}
+.cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-<div class="logo">✦ SmartAI</div>
-<button class="new" onclick="newChat()">＋ New Chat</button>
-<div class="side-text">YOUR AI ASSISTANT<br><br>SmartAI Next</div>
+<div class="logo">SmartAI Next</div>
+<button class="new" onclick="newChat()">+ New Chat</button>
+<div class="side-text">YOUR AI ASSISTANT<br><br>Urdu Support<br>English Learning<br>AI Assistant</div>
 </aside>
 <main class="main">
-<header class="top">
-<strong>SmartAI Next</strong>
-<select id="language" onchange="changeLanguage()">
-<option value="en">English</option>
-<option value="ur">اردو</option>
-</select>
-</header>
-<section class="content">
-<div class="welcome" id="welcome">
+<div class="top">SmartAI Next <span style="color:#72e5c0">●</span></div>
+<div class="content">
+<div class="welcome">
 <h1>Welcome to <span>SmartAI</span></h1>
-<p>Your smart assistant for learning, ideas and creativity.<br>Ask anything and explore new possibilities.</p>
+<p>Your smart assistant for learning, ideas and knowledge.<br>آپ کا ذہین مددگار</p>
 </div>
-<div class="suggestions" id="suggestions">
-<button class="suggestion" onclick="ask('Explain artificial intelligence')">✦ Explain Artificial Intelligence</button>
-<button class="suggestion" onclick="ask('Help me learn English')">✦ Help me learn English</button>
-<button class="suggestion" onclick="ask('Give me business ideas')">✦ Give me business ideas</button>
-<button class="suggestion" onclick="ask('Help me write a letter')">✦ Help me write a letter</button>
+<div class="cards">
+<div class="card" onclick="quick('Please introduce yourself in Urdu and English.')">
+<h3>💬 AI Chat</h3><p>Ask questions and get help</p>
 </div>
-<div class="messages" id="messages"></div>
+<div class="card" onclick="quick('Help me learn spoken English from beginner level.')">
+<h3>📚 English Tutor</h3><p>Learn English step by step</p>
+</div>
+<div class="card" onclick="quick('Give me a beginner English quiz with five questions.')">
+<h3>📝 Quiz System</h3><p>Test your knowledge</p>
+</div>
+<div class="card" onclick="quick('Teach me five useful daily English words with Urdu meanings.')">
+<h3>🌍 Urdu + English</h3><p>Learn in both languages</p>
+</div>
+</div>
+<div id="messages" class="messages"></div>
 <div class="input-area">
-<textarea id="question" placeholder="Message SmartAI..." rows="1"></textarea>
-<button class="send" onclick="sendMessage()">Send ➤</button>
+<input id="question" placeholder="Ask SmartAI anything..." onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">Send</button>
 </div>
-<div class="note">SmartAI Next • Your ideas, your intelligence</div>
-</section>
+<div class="small">SmartAI Next • Your learning companion</div>
+</div>
 </main>
 </div>
 <script>
-const messages=document.getElementById("messages");
-const question=document.getElementById("question");
-
 function addMessage(text,type){
-const div=document.createElement("div");
-div.className="message "+type;
+let box=document.getElementById('messages');
+let div=document.createElement('div');
+div.className='msg '+type;
 div.textContent=text;
-messages.appendChild(div);
-messages.scrollTop=messages.scrollHeight;
+box.appendChild(div);
 }
-
-function sendMessage(){
-const q=question.value.trim();
-if(!q)return;
-document.getElementById("welcome").style.display="none";
-document.getElementById("suggestions").style.display="none";
-addMessage(q,"user");
-question.value="";
-const lang=document.getElementById("language").value;
-addMessage(lang==="ur"
-?"آپ کا سوال موصول ہوگیا ہے۔ حقیقی AI جواب کے لیے محفوظ AI سرور منسلک کرنا باقی ہے۔"
-:"Your question has been received. A secure AI server connection is still needed for real AI answers.","bot");
+function quick(text){
+document.getElementById('question').value=text;
+send();
 }
-
-function ask(text){
-question.value=text;
-sendMessage();
-}
-
 function newChat(){
-messages.innerHTML="";
-question.value="";
-document.getElementById("welcome").style.display="block";
-document.getElementById("suggestions").style.display="grid";
+document.getElementById('messages').innerHTML='';
+document.getElementById('question').value='';
 }
-
-function changeLanguage(){
-const lang=document.getElementById("language").value;
-question.placeholder=lang==="ur"?"اپنا سوال یہاں لکھیں...":"Message SmartAI...";
-}
-
-question.addEventListener("keydown",function(e){
-if(e.key==="Enter"&&!e.shiftKey){
-e.preventDefault();
-sendMessage();
-}
+async function send(){
+let input=document.getElementById('question');
+let question=input.value.trim();
+if(!question)return;
+addMessage(question,'user');
+input.value='';
+let loading=document.createElement('div');
+loading.className='msg';
+loading.textContent='SmartAI is thinking...';
+document.getElementById('messages').appendChild(loading);
+try{
+let response=await fetch('/api/chat',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:question})
 });
+if(!response.ok)throw new Error('AI connection is not ready yet.');
+let data=await response.json();
+loading.textContent=data.reply || data.response || 'No response received.';
+}catch(error){
+loading.textContent='AI connection is not ready yet. Backend connection is the next development step.';
+}
+}
 </script>
 </body>
 </html>
